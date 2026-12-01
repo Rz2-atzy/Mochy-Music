@@ -26,7 +26,7 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          if ! ./gradlew assembleArm64FdroidDebug --console=plain > build.log 2>&1; then
+          if ! ./gradlew assembleArm64GmsDebug --console=plain > build.log 2>&1; then
             echo "=== EXACT ERROR BELOW ==="
             grep -E -A 10 "FAILURE:|What went wrong:|e: file:|AAPT: error:" build.log | head -n 45 || true
             echo "=== LAST 25 LINES ==="
@@ -38,4 +38,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: eleutheria-apk
-          path: app/build/outputs/apk/arm64Fdroid/debug/*.apk
+          path: app/build/outputs/apk/arm64Gms/debug/*.apk
