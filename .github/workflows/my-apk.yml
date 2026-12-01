@@ -20,12 +20,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        shell: bash
         run: |
-          ./gradlew assembleDebug --console=plain > build.log 2>&1
-          if [ $? -ne 0 ]; then
+          if ! ./gradlew assembleDebug --console=plain > build.log 2>&1; then
             echo "=== EXACT ERROR BELOW ==="
-            grep -E -A 10 "FAILURE:|What went wrong:|e: file:|AAPT: error:" build.log | head -n 45
+            grep -E -A 10 "FAILURE:|What went wrong:|e: file:|AAPT: error:" build.log | head -n 45 || true
             echo "=== LAST 25 LINES ==="
             tail -n 25 build.log
             exit 1
