@@ -16,12 +16,17 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Generate debug keystore
+        run: |
+          mkdir -p ~/.android
+          keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build Debug APK
         run: |
-          if ! ./gradlew assembleDebug --console=plain > build.log 2>&1; then
+          if ! ./gradlew assembleArm64FdroidDebug --console=plain > build.log 2>&1; then
             echo "=== EXACT ERROR BELOW ==="
             grep -E -A 10 "FAILURE:|What went wrong:|e: file:|AAPT: error:" build.log | head -n 45 || true
             echo "=== LAST 25 LINES ==="
@@ -33,4 +38,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: eleutheria-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/arm64Fdroid/debug/*.apk
