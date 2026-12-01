@@ -1,4 +1,4 @@
-name: Build Eleutheria APK
+herename: Build Eleutheria APK
 
 on:
   workflow_dispatch:
@@ -20,7 +20,14 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        shell: bash
+        run: |
+          ./gradlew assembleDebug --console=plain 2>&1 | tee build.log
+          if [ ${PIPESTATUS[0]} -ne 0 ]; then
+            echo "=== EXACT ERROR BELOW ==="
+            grep -E -A 12 "FAILURE:|What went wrong:|e: file:|AAPT: error:" build.log | tail -n 30
+            exit 1
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
