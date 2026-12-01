@@ -1,4 +1,4 @@
-herename: Build Eleutheria APK
+name: Build Eleutheria APK
 
 on:
   workflow_dispatch:
