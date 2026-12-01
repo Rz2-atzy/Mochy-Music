@@ -22,10 +22,12 @@ jobs:
       - name: Build Debug APK
         shell: bash
         run: |
-          ./gradlew assembleDebug --console=plain 2>&1 | tee build.log
-          if [ ${PIPESTATUS[0]} -ne 0 ]; then
+          ./gradlew assembleDebug --console=plain > build.log 2>&1
+          if [ $? -ne 0 ]; then
             echo "=== EXACT ERROR BELOW ==="
-            grep -E -A 12 "FAILURE:|What went wrong:|e: file:|AAPT: error:" build.log | tail -n 30
+            grep -E -A 10 "FAILURE:|What went wrong:|e: file:|AAPT: error:" build.log | head -n 45
+            echo "=== LAST 25 LINES ==="
+            tail -n 25 build.log
             exit 1
           fi
 
